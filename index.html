@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,51 +9,163 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <nav>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
             <div class="logo">
                 <i class="fas fa-film"></i>
                 <h1>CinéApp</h1>
             </div>
-            <div class="search-container">
-                <input type="text" id="searchInput" placeholder="Rechercher un film...">
-                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-nav="home">Accueil</a>
+                <a href="#" class="nav-link" data-nav="popular">Populaires</a>
+                <a href="#" class="nav-link" data-nav="top-rated">Top notés</a>
+                <a href="#" class="nav-link" data-nav="upcoming">À venir</a>
             </div>
-        </nav>
-    </header>
+            
+            <div class="nav-actions">
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Rechercher...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="mobile-link" data-nav="home">Accueil</a>
+        <a href="#" class="mobile-link" data-nav="popular">Populaires</a>
+        <a href="#" class="mobile-link" data-nav="top-rated">Top notés</a>
+        <a href="#" class="mobile-link" data-nav="upcoming">À venir</a>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </div>
 
     <main>
-        <div class="hero">
-            <h2>Découvrez les films populaires</h2>
-            <p>Explorez notre catalogue et trouvez votre prochain film préféré</p>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Découvrez les meilleurs films</h2>
+                <p>Explorez notre catalogue et trouvez votre prochain film préféré</p>
+            </div>
+        </section>
+
+        <!-- FILTRES AVANCÉS -->
+        <div class="filters-container">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> Année</label>
+                    <select id="yearFilter">
+                        <option value="all">Toutes les années</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-star"></i> Note min.</label>
+                    <select id="ratingFilter">
+                        <option value="0">Toutes notes</option>
+                        <option value="8">8+ ⭐</option>
+                        <option value="7">7+ ⭐</option>
+                        <option value="6">6+ ⭐</option>
+                        <option value="5">5+ ⭐</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-tags"></i> Genre</label>
+                    <select id="genreFilter">
+                        <option value="all">Tous les genres</option>
+                        <option value="28">Action</option>
+                        <option value="35">Comédie</option>
+                        <option value="18">Drame</option>
+                        <option value="878">Science-Fiction</option>
+                        <option value="27">Horreur</option>
+                        <option value="10749">Romance</option>
+                    </select>
+                </div>
+                
+                <button id="resetFilters" class="reset-btn">
+                    <i class="fas fa-undo"></i> Réinitialiser
+                </button>
+            </div>
         </div>
 
-        <div class="filters">
-            <button class="filter-btn active" data-category="popular">Populaires</button>
-            <button class="filter-btn" data-category="now_playing">En salle</button>
-            <button class="filter-btn" data-category="top_rated">Les mieux notés</button>
-            <button class="filter-btn" data-category="upcoming">À venir</button>
+        <!-- STATS -->
+        <div class="stats" id="stats">
+            <span><i class="fas fa-film"></i> <span id="movieCount">0</span> films</span>
+            <span><i class="fas fa-eye"></i> Page <span id="currentPage">1</span></span>
         </div>
 
+        <!-- MOVIES GRID -->
         <div class="movies-grid" id="moviesGrid">
-            <!-- Les films seront injectés ici -->
-            <div class="loader">Chargement des films...</div>
+            <div class="loader">
+                <i class="fas fa-spinner fa-spin"></i> Chargement des films...
+            </div>
+        </div>
+
+        <!-- LOAD MORE BUTTON -->
+        <div class="load-more-container" id="loadMoreContainer">
+            <button id="loadMoreBtn" class="load-more-btn">
+                <i class="fas fa-arrow-down"></i> Charger plus de films
+            </button>
         </div>
     </main>
 
-    <!-- Modal pour les détails du film -->
+    <!-- FOOTER AVEC RÉSEAUX SOCIAUX -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-film"></i> CinéApp 2.0</h3>
+                <p>Votre application de découverte de films préférée.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="#" data-nav="home">Accueil</a></li>
+                    <li><a href="#" data-nav="popular">Populaires</a></li>
+                    <li><a href="#" data-nav="top-rated">Top notés</a></li>
+                    <li><a href="#" data-nav="upcoming">À venir</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Suivez-nous</h4>
+                <div class="social-icons">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 CinéApp - POS | Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
     <div id="movieModal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
-            <div id="movieDetails">
-                <!-- Détails du film injectés ici -->
-            </div>
+            <div id="movieDetails"></div>
         </div>
     </div>
-
-    <footer>
-        <p>© 2024 CinéApp - Données fournies par The Movie Database (TMDB)</p>
-    </footer>
 
     <script src="js/app.js"></script>
 </body>
