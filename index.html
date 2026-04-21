@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinéApp - Découvrez les films</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>CinéApp</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Rechercher un film...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h2>Découvrez les films populaires</h2>
+            <p>Explorez notre catalogue et trouvez votre prochain film préféré</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-category="popular">Populaires</button>
+            <button class="filter-btn" data-category="now_playing">En salle</button>
+            <button class="filter-btn" data-category="top_rated">Les mieux notés</button>
+            <button class="filter-btn" data-category="upcoming">À venir</button>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Les films seront injectés ici -->
+            <div class="loader">Chargement des films...</div>
+        </div>
+    </main>
+
+    <!-- Modal pour les détails du film -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="movieDetails">
+                <!-- Détails du film injectés ici -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 CinéApp - Données fournies par The Movie Database (TMDB)</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
